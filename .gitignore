@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.vscode/
+data/bookings.json
+.pytest_cache/
+.coverage
+htmlcov/
