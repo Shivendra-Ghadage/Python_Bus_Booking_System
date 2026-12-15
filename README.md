@@ -1,4 +1,3 @@
-
 # Python Bus Booking System
 
 A Python-based, console-driven Bus Booking and Reservation Management System designed to manage journeys, passengers, seat availability, ticket bookings, cancellations, fare calculations, and FIFO waiting-list operations.
@@ -45,7 +44,55 @@ GTFS provides scheduled transport information. It does not represent live vehicl
 - Apply input validation and exception handling.
 - Perform automated testing and data quality validation.
 
-## 4. Core Features
+## 4. Application Screenshots
+
+The following screenshots demonstrate the application's actual console operations and manual testing.
+
+### 4.1 Main Application Menu
+
+![Main Menu](screenshots/01_main_menu.png)
+
+### 4.2 Available Journeys
+
+![Available Journeys](screenshots/02_available_journeys.png)
+
+### 4.3 Available Seats
+
+![Available Seats](screenshots/03_available_seats.png)
+
+### 4.4 Passenger Registration
+
+![Passenger Registration](screenshots/04_passenger_registration.png)
+
+### 4.5 Ticket Booking
+
+![Ticket Booking](screenshots/05_ticket_booking.png)
+
+### 4.6 Booking Details
+
+![Booking Details](screenshots/06_booking_details.png)
+
+### 4.7 Booking Cancellation
+
+![Booking Cancellation](screenshots/07_booking_cancellation.png)
+
+### 4.8 Seat Release Verification
+
+![Seat Release Verification](screenshots/08_seat_release_verification.png)
+
+### 4.9 Passenger Search
+
+![Passenger Search](screenshots/09_passenger_search.png)
+
+### 4.10 Waiting List
+
+![Waiting List](screenshots/10_waiting_list.png)
+
+### 4.11 Application Exit
+
+![Application Exit](screenshots/11_application_exit.png)
+
+## 5. Core Features
 
 ### Journey Management
 
@@ -89,9 +136,9 @@ The application applies the following age-based discounts:
 - Maintain FIFO queue ordering.
 - Promote the next waiting passenger when a seat is released.
 
-Note: Seat preference is recorded, but preference-based seat allocation is not currently implemented. Runtime waiting-list requests are maintained in memory and are not persisted between application restarts.
+**Note:** Seat preference is recorded, but preference-based seat allocation is not currently implemented. Runtime waiting-list requests are maintained in memory and are not persisted between application restarts.
 
-## 5. Technology Stack
+## 6. Technology Stack
 
 | Technology | Purpose |
 |---|---|
@@ -104,7 +151,7 @@ Note: Seat preference is recorded, but preference-based seat allocation is not c
 | unittest | Automated testing |
 | MySQL | Not currently implemented |
 
-## 6. Dataset Overview
+## 7. Dataset Overview
 
 The project uses a hybrid CSV and JSON data architecture.
 
@@ -133,13 +180,18 @@ Additional passenger registrations and bookings are stored through application o
 
 Dataset counts represent the initial generated dataset. Application operations may increase passenger and booking record counts.
 
-## 7. Project Structure
+## 8. Project Structure
 
 ```text
 Python_Bus_Booking_System/
 │
 ├── data/
-│   ├── bookings.json
+│   ├── buses.csv
+│   ├── journeys.csv
+│   ├── passengers.csv
+│   ├── routes.csv
+│   ├── stops.csv
+│   ├── waiting_list.json
 │   └── .gitkeep
 │
 ├── src/
@@ -165,14 +217,26 @@ Python_Bus_Booking_System/
 │   └── workflow.md
 │
 ├── screenshots/
-│   └── .gitkeep
+│   ├── 01_main_menu.png
+│   ├── 02_available_journeys.png
+│   ├── 03_available_seats.png
+│   ├── 04_passenger_registration.png
+│   ├── 05_ticket_booking.png
+│   ├── 06_booking_details.png
+│   ├── 07_booking_cancellation.png
+│   ├── 08_seat_release_verification.png
+│   ├── 09_passenger_search.png
+│   ├── 10_waiting_list.png
+│   └── 11_application_exit.png
 │
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## 8. Installation and Execution
+**Local data note:** `bookings.json` is generated and maintained locally and is excluded from Git tracking. Original GTFS source files are also kept locally and excluded from the repository. These files must be available locally where required by the data-generation workflow.
+
+## 9. Installation and Execution
 
 ### Prerequisites
 
@@ -196,7 +260,7 @@ cd Python_Bus_Booking_System
 
 The application requires the generated datasets in the `data` directory.
 
-Keep the original GTFS source files and generated CSV and JSON datasets available locally.
+Keep the required generated CSV and JSON datasets available locally. Original GTFS source files are needed for the data-generation workflow, not for ordinary execution when the generated datasets are already available.
 
 ### Step 4: Run the Application
 
@@ -204,7 +268,7 @@ Keep the original GTFS source files and generated CSV and JSON datasets availabl
 python -m src.main
 ```
 
-## 9. Application Menu
+## 10. Application Menu
 
 The application provides the following operations:
 
@@ -228,7 +292,7 @@ The application provides the following operations:
 ===============================================================
 ```
 
-## 10. Testing
+## 11. Testing
 
 The project uses Python's built-in unittest framework.
 
@@ -268,10 +332,10 @@ python -m unittest discover -s tests -v
 | Dataset Quality | 10 | Passed |
 | **Total** | **67** | **Passed** |
 
-Latest execution:
+Latest verified execution:
 
 ```text
-Ran 67 tests in 12.296s
+Ran 67 tests in 8.386s
 
 OK
 ```
@@ -291,7 +355,7 @@ The tests cover:
 - Passenger and booking data quality.
 - Waiting-list data quality and FIFO ordering.
 
-## 11. Application Verification Status
+## 12. Application Verification Status
 
 | Component | Status |
 |---|---|
@@ -312,7 +376,7 @@ Manual verification included journey viewing and searching, passenger registrati
 
 A full end-to-end waiting-list promotion scenario was verified separately through an isolated ReservationSystem test because the generated dataset did not contain fully booked journeys.
 
-## 12. Future Enhancements
+## 13. Future Enhancements
 
 - Persistent runtime waiting-list storage.
 - Advanced seat selection and seat maps.
@@ -325,14 +389,14 @@ A full end-to-end waiting-list promotion scenario was verified separately throug
 
 These features are future enhancements and are not part of the current implementation.
 
-## 13. Documentation
+## 14. Documentation
 
 Additional project documentation:
 
 - `docs/architecture.md` – System architecture and module responsibilities.
 - `docs/workflow.md` – Application workflows and operational processes.
 
-## 14. Author
+## 15. Author
 
 **Shivendra Ghadage**
 
