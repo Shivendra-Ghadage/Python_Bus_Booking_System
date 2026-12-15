@@ -7,6 +7,8 @@ This document explains the operational workflow of the Python Bus Booking System
 
 The application allows users to search journeys, register passengers, book tickets, calculate fares, cancel bookings, search records, and manage waiting-list requests through a console-based interface.
 
+The system uses modular Python components, Object-Oriented Programming, CSV datasets, and JSON-based booking storage.
+
 ## 2. Application Startup Workflow
 
 When the application starts:
@@ -15,9 +17,10 @@ When the application starts:
 2. The system loads journey data from `journeys.csv`.
 3. Passenger information is loaded from `passengers.csv`.
 4. Booking information is loaded from `bookings.json`.
-5. Passenger and booking objects are initialized.
-6. Reservation and search managers are created.
-7. The main menu is displayed.
+5. Passenger objects are initialized.
+6. Booking objects are initialized.
+7. Reservation and search managers are created.
+8. The main menu is displayed.
 
 ```text
        START APPLICATION
@@ -70,6 +73,7 @@ Workflow:
 3. Past journeys are excluded.
 4. Upcoming journeys are displayed.
 5. Journey information includes origin, destination, date, departure time, arrival time, and available seats.
+6. The application displays a limited number of journey records at a time.
 
 ```text
        SELECT OPTION 1
@@ -95,7 +99,7 @@ Workflow:
 5. Matching journeys are retrieved.
 6. Matching results are displayed.
 
-Users can also search journeys by date, route, or journey ID through the search module.
+The search module also supports searching journeys by date, route, and journey ID.
 
 ## 6. Passenger Registration Workflow
 
@@ -196,6 +200,8 @@ Workflow:
     DISPLAY TICKET
 ```
 
+If seats are unavailable, the user can use the separate waiting-list operation.
+
 ## 8. Fare Calculation Workflow
 
 The fare calculation uses the base fare and passenger age.
@@ -211,7 +217,7 @@ Discount rules:
 Formula:
 
 ```text
-Discount Amount = Base Fare × Discount Percentage
+Discount Amount = Base Fare × Discount Percentage / 100
 
 Final Fare = Base Fare - Discount Amount
 ```
@@ -225,6 +231,8 @@ Discount        = 30%
 Discount Amount = ₹30
 Final Fare      = ₹70
 ```
+
+The fare module also validates input values and provides a detailed fare breakdown.
 
 ## 9. Waiting List Workflow
 
@@ -242,6 +250,32 @@ Workflow:
 
 Runtime waiting-list requests are maintained in memory.
 
+```text
+       SELECT WAITING LIST
+               |
+               v
+       VALIDATE PASSENGER
+               |
+               v
+        VALIDATE JOURNEY
+               |
+               v
+       CHECK SEAT AVAILABILITY
+               |
+          +----+----+
+          |         |
+          v         v
+      AVAILABLE  FULLY BOOKED
+          |         |
+          v         v
+      BOOK TICKET  ADD TO QUEUE
+                    |
+                    v
+                FIFO ORDER
+```
+
+Runtime waiting-list requests are not currently saved permanently between application restarts. The synthetic waiting-list dataset is stored separately in JSON.
+
 ## 10. Booking Cancellation Workflow
 
 Workflow:
@@ -251,11 +285,12 @@ Workflow:
 3. Booking record is retrieved.
 4. System checks whether the booking can be cancelled.
 5. Booking status changes to CANCELLED.
-6. Payment status changes to REFUNDED.
+6. Payment status changes to REFUNDED when applicable.
 7. The allocated seat is released.
 8. System checks the waiting list.
 9. If a waiting passenger exists, the next eligible passenger is promoted.
-10. Updated booking information is saved.
+10. A new booking is created for the promoted passenger.
+11. Updated booking information is saved.
 
 ```text
        CANCEL BOOKING
@@ -321,7 +356,7 @@ Workflow:
 
 1. User selects View Waiting List.
 2. System requests a journey ID.
-3. Waiting-list records for that journey are retrieved.
+3. Runtime waiting-list records for that journey are retrieved.
 4. Queue position and passenger information are displayed.
 5. If no passengers are waiting, the system displays an appropriate message.
 
@@ -345,6 +380,12 @@ The application uses CSV and JSON files for storage.
 
 - Journey records are loaded from `journeys.csv`.
 - Journey information is generated from GTFS source data during dataset preparation.
+
+### Waiting List Data
+
+- Synthetic waiting-list records are stored in `waiting_list.json`.
+- Runtime waiting-list requests are maintained separately in memory.
+- Runtime waiting-list requests are not persisted between application restarts.
 
 ## 15. Application Exit Workflow
 
@@ -384,10 +425,55 @@ Examples:
 - Duplicate passenger information.
 - File reading and writing errors.
 
-## 17. Conclusion
+## 17. Testing and Verification
+
+The project uses Python's built-in unittest framework.
+
+Test modules:
+
+| File | Testing Responsibility |
+|---|---|
+| test_booking.py | Booking operations |
+| test_cancellation.py | Cancellation and waiting-list promotion |
+| test_fare.py | Fare calculations |
+| test_storage.py | Dataset quality and relationships |
+
+### Latest Full Test Execution
+
+Command:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Latest verified result:
+
+```text
+Ran 67 tests in 12.296s
+
+OK
+```
+
+All 67 tests passed with zero failures and zero errors in the latest recorded execution.
+
+## 18. Conclusion
 
 The workflow demonstrates how the Python Bus Booking System handles the complete reservation process through modular Python components.
 
 The system combines journey data, passenger management, booking operations, fare calculations, cancellation, search functionality, and FIFO waiting-list management.
 
 The current implementation uses CSV and JSON file-based persistence and a console-based user interface.
+
+---
+
+**Project:** Python Bus Booking System
+
+**Application Type:** Console-Based Reservation System
+
+**Primary Language:** Python
+
+**Architecture:** Modular and Object-Oriented
+
+**Storage:** CSV and JSON
+
+**Testing Framework:** Python unittest

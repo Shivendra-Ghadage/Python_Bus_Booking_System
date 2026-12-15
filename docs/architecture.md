@@ -21,38 +21,38 @@ The application is organized into four logical layers:
 ### Architecture Flow
 
 ```text
-              USER
-                |
-                v
-       CONSOLE INTERFACE
-             main.py
-                |
-                v
-       APPLICATION LOGIC
-                |
-      +---------+----------+
-      |         |          |
-      v         v          v
- Reservation  Search    Fare
-  System     Manager   Manager
-      |
-      +----------------------+
-      |          |           |
-      v          v           v
-    Bus      Passenger     Booking
-   Module     Module       Module
-      |
-      v
+                  USER
+                    |
+                    v
+           CONSOLE INTERFACE
+                 main.py
+                    |
+                    v
+          APPLICATION LOGIC
+                    |
+          +---------+----------+
+          |         |          |
+          v         v          v
+     Reservation  Search     Fare
+      System     Manager   Calculation
+          |
+     +----+----------------+
+     |         |           |
+     v         v           v
+    Bus    Passenger     Booking
+   Module    Module      Module
+     |
+     v
  Waiting List Manager
-      |
-      v
-   STORAGE LAYER
-      |
-   +--+---------+
-   |            |
-   v            v
-  CSV          JSON
- Datasets   Booking Data
+     |
+     v
+  STORAGE LAYER
+     |
+  +--+----------+
+  |             |
+  v             v
+ CSV           JSON
+Datasets    Booking Data
 ```
 
 ## 3. Module Architecture
@@ -122,6 +122,7 @@ Responsibilities:
 - Calculates age-based discounts.
 - Calculates final ticket fares.
 - Generates fare breakdowns.
+- Displays fare details.
 
 Discount rules:
 
@@ -155,6 +156,8 @@ Responsibilities:
 - Promotes the next eligible passenger when seats become available.
 
 Runtime waiting-list requests are maintained in memory. Synthetic waiting-list records are stored separately in JSON.
+
+Runtime waiting-list requests are not currently persisted between application restarts.
 
 ### 3.9 storage.py – Data Generation and Validation
 
@@ -211,6 +214,8 @@ The system uses public transport schedule data supplemented by simulated and syn
 
 GTFS provides scheduled transport information. It does not provide live vehicle tracking, real-time seat availability, actual fleet allocation, or the application's booking transactions.
 
+The simulated fleet, passenger, booking, and fare information should not be interpreted as actual PMPML operational records.
+
 ## 6. Booking Workflow
 
 The booking process follows this sequence:
@@ -234,7 +239,7 @@ The cancellation process follows this sequence:
 2. System searches for the booking.
 3. System validates the booking status.
 4. System changes the booking status to CANCELLED.
-5. System updates payment status to REFUNDED.
+5. System updates payment status to REFUNDED when applicable.
 6. System releases the allocated seat.
 7. System checks the waiting queue.
 8. If a waiting passenger exists, the next eligible passenger is promoted.
@@ -280,6 +285,8 @@ The first passenger added to a queue is considered first when a seat becomes ava
    ASSIGN SEAT
 ```
 
+The runtime queue operates in memory. The separate synthetic waiting-list dataset is stored in JSON.
+
 ## 9. Error Handling and Validation
 
 The application uses input validation and exception handling to improve reliability.
@@ -309,15 +316,23 @@ Test modules:
 | test_fare.py | Fare calculations |
 | test_storage.py | Dataset quality and relationships |
 
-Latest full test execution:
+### Latest Full Test Execution
+
+Command:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Latest verified result:
 
 ```text
-Ran 13 tests
+Ran 67 tests in 12.296s
 
 OK
 ```
 
-All 13 tests passed in the latest recorded execution.
+All 67 tests passed with zero failures and zero errors in the latest recorded execution.
 
 ## 11. Design Principles
 
@@ -354,3 +369,5 @@ These are future enhancements and are not part of the currently implemented arch
 **Primary Language:** Python
 
 **Storage:** CSV and JSON
+
+**Testing Framework:** Python unittest

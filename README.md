@@ -21,7 +21,8 @@ The system simulates the company's reservation operations through a console-base
 
 The project uses public transport schedule data from PMPML GTFS as its primary journey schedule source, supplemented with simulated fleet, passenger, booking, and waiting-list records.
 
-**Data transparency:**
+### Data Transparency
+
 - Journey schedules: PMPML GTFS public dataset.
 - Bus fleet: Simulated records.
 - Passenger information: Synthetic records, with additional application registrations.
@@ -29,7 +30,7 @@ The project uses public transport schedule data from PMPML GTFS as its primary j
 - Waiting-list information: Synthetic dataset and runtime application requests.
 - Fare: Simulated flat base fare of ₹50, with age-based discounts.
 
-The GTFS schedule does not represent live vehicle tracking or real-time seat availability.
+GTFS provides scheduled transport information. It does not represent live vehicle tracking, real-time seat availability, actual fleet allocation, or real booking transactions.
 
 ## 3. Project Objectives
 
@@ -47,17 +48,21 @@ The GTFS schedule does not represent live vehicle tracking or real-time seat ava
 ## 4. Core Features
 
 ### Journey Management
+
 - View available journeys.
 - Search journeys by origin and destination.
+- Search journeys by date, route, and journey ID.
 - View journey details.
 - Check available seats.
 
 ### Passenger Management
+
 - Register new passengers.
 - Validate passenger information.
 - Search passengers using ID, name, email, or phone.
 
 ### Booking Management
+
 - Book bus tickets.
 - Generate unique booking IDs.
 - Assign seats.
@@ -78,10 +83,13 @@ The application applies the following age-based discounts:
 | 60 years and above | 30% |
 
 ### Waiting List Management
+
 - Register passengers when journeys are fully booked.
-- Support seat preference selection.
+- Store preferred seat-type information.
 - Maintain FIFO queue ordering.
-- Promote the next eligible passenger when a seat is released.
+- Promote the next waiting passenger when a seat is released.
+
+Note: Seat preference is recorded, but preference-based seat allocation is not currently implemented. Runtime waiting-list requests are maintained in memory and are not persisted between application restarts.
 
 ## 5. Technology Stack
 
@@ -91,14 +99,16 @@ The application applies the following age-based discounts:
 | OOP | Application architecture |
 | CSV | Structured dataset storage |
 | JSON | Booking data persistence |
-| MySQL | Not currently implemented |
 | Git | Version control |
 | GitHub | Source code management |
 | unittest | Automated testing |
+| MySQL | Not currently implemented |
 
 ## 6. Dataset Overview
 
 The project uses a hybrid CSV and JSON data architecture.
+
+### Initial Dataset Size
 
 | Dataset | Records |
 |---|---:|
@@ -114,11 +124,14 @@ Additional passenger registrations and bookings are stored through application o
 
 ### Dataset Sources
 
-- Public transport schedule: PMPML GTFS.
+- Public transport schedules: PMPML GTFS.
 - Fleet information: Simulated.
 - Passenger information: Synthetic and application-generated.
 - Booking information: Synthetic and application-generated.
 - Waiting-list information: Synthetic and runtime-generated.
+- Fare information: Simulated.
+
+Dataset counts represent the initial generated dataset. Application operations may increase passenger and booking record counts.
 
 ## 7. Project Structure
 
@@ -127,7 +140,7 @@ Python_Bus_Booking_System/
 │
 ├── data/
 │   ├── bookings.json
-│   ├── .gitkeep
+│   └── .gitkeep
 │
 ├── src/
 │   ├── __init__.py
@@ -179,13 +192,17 @@ git clone https://github.com/Shivendra-Ghadage/Python_Bus_Booking_System.git
 cd Python_Bus_Booking_System
 ```
 
-### Step 3: Run the Application
+### Step 3: Prepare Project Datasets
+
+The application requires the generated datasets in the `data` directory.
+
+Keep the original GTFS source files and generated CSV and JSON datasets available locally.
+
+### Step 4: Run the Application
 
 ```bash
 python -m src.main
 ```
-
-Note: The application requires the generated project datasets in the data directory. Keep the original GTFS source files and generated datasets available locally.
 
 ## 9. Application Menu
 
@@ -215,58 +232,113 @@ The application provides the following operations:
 
 The project uses Python's built-in unittest framework.
 
-Run the complete test suite:
+### Run Individual Test Modules
+
+Booking tests:
+
+```bash
+python -m unittest tests.test_booking -v
+```
+
+Cancellation and waiting-list tests:
+
+```bash
+python -m unittest tests.test_cancellation -v
+```
+
+Fare calculation tests:
+
+```bash
+python -m unittest tests.test_fare -v
+```
+
+Complete test suite:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-### Latest Test Results
+### Latest Verified Test Results
 
 | Test Area | Tests | Result |
 |---|---:|---|
-| Waiting-list promotion | 3 | Passed |
-| Dataset quality audit | 10 | Passed |
-| Total | 13 | Passed |
+| Booking | 22 | Passed |
+| Cancellation and Waiting List | 3 | Passed |
+| Fare Calculation | 32 | Passed |
+| Dataset Quality | 10 | Passed |
+| **Total** | **67** | **Passed** |
 
-Latest execution result:
+Latest execution:
 
 ```text
-Ran 13 tests
+Ran 67 tests in 12.296s
 
 OK
 ```
 
-The tests cover dataset counts, required fields, unique identifiers, data relationships, passenger quality, booking validation, fare calculations, booking dates, and FIFO waiting-list ordering.
+All 67 tests passed with zero failures and zero errors in the latest recorded execution.
 
-## 11. Current Project Status
+The tests cover:
 
-- Core console application: Implemented.
-- Journey management: Implemented.
-- Passenger management: Implemented.
-- Booking management: Implemented.
-- Fare calculation: Implemented.
-- Cancellation and seat release: Implemented.
-- Waiting-list manager: Implemented.
-- CSV and JSON persistence: Implemented.
-- Automated unit tests: 13 passed.
-- Integrated application testing: In progress.
-- Documentation review: In progress.
+- Booking creation and validation.
+- Booking cancellation and payment status.
+- FIFO waiting-list promotion.
+- Age-based fare calculation.
+- Fare input validation and breakdown.
+- Dataset record counts.
+- Required fields and unique identifiers.
+- Journey, passenger, and booking relationships.
+- Passenger and booking data quality.
+- Waiting-list data quality and FIFO ordering.
+
+## 11. Application Verification Status
+
+| Component | Status |
+|---|---|
+| Core console application | Implemented |
+| Journey management | Implemented |
+| Passenger management | Implemented |
+| Booking management | Implemented |
+| Fare calculation | Implemented |
+| Cancellation and seat release | Implemented |
+| Waiting-list manager | Implemented |
+| CSV and JSON persistence | Implemented |
+| Automated unit tests | 67 passed |
+| Manual application testing | Completed for tested operations |
+| Architecture documentation | Reviewed |
+| Workflow documentation | Reviewed |
+
+Manual verification included journey viewing and searching, passenger registration, booking creation, booking persistence after restart, cancellation, seat release, passenger search, and waiting-list validation.
+
+A full end-to-end waiting-list promotion scenario was verified separately through an isolated ReservationSystem test because the generated dataset did not contain fully booked journeys.
 
 ## 12. Future Enhancements
 
-- Persistent waiting-list storage.
+- Persistent runtime waiting-list storage.
 - Advanced seat selection and seat maps.
+- Preference-based seat allocation.
 - More comprehensive integration testing.
 - Improved reporting and booking analytics.
 - Database integration.
 - Graphical user interface.
+- API-based application integration.
 
-## 13. Author
+These features are future enhancements and are not part of the current implementation.
+
+## 13. Documentation
+
+Additional project documentation:
+
+- `docs/architecture.md` – System architecture and module responsibilities.
+- `docs/workflow.md` – Application workflows and operational processes.
+
+## 14. Author
 
 **Shivendra Ghadage**
 
 GitHub: https://github.com/Shivendra-Ghadage
+
+Repository: https://github.com/Shivendra-Ghadage/Python_Bus_Booking_System
 
 ---
 
